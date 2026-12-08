@@ -82,7 +82,7 @@ export function BottomNav() {
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "flex h-12 w-12 items-center justify-center rounded-full bg-gradient-primary shadow-lg -mt-9 transition-all",
+                    "flex h-12 w-12 items-center justify-center rounded-full bg-primary shadow-lg -mt-9 transition-all",
                     active ? "scale-105 shadow-primary/30" : "opacity-85"
                   )}
                 >
