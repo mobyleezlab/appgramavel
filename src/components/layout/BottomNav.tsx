@@ -74,32 +74,22 @@ export function BottomNav() {
               onTouchStart={() => handlePrefetch(to)}
               onFocus={() => handlePrefetch(to)}
               className={cn(
-                "flex flex-col items-center gap-1 min-w-[48px] min-h-[48px] justify-center",
+                "flex items-center justify-center min-w-[48px] min-h-[48px]",
                 active ? "text-primary" : "text-muted-foreground"
               )}
             >
               {center ? (
-                <>
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "flex h-12 w-12 items-center justify-center rounded-full bg-gradient-primary shadow-lg -mt-5 transition-all",
-                      active ? "scale-105 shadow-primary/30" : "opacity-85"
-                    )}
-                  >
-                    <Icon className="h-5 w-5 text-primary-foreground" />
-                  </span>
-                  <span className={cn("text-xs", active ? "font-semibold" : "font-medium")}>
-                    {label}
-                  </span>
-                </>
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "flex h-12 w-12 items-center justify-center rounded-full bg-gradient-primary shadow-lg -mt-9 transition-all",
+                    active ? "scale-105 shadow-primary/30" : "opacity-85"
+                  )}
+                >
+                  <Icon className="h-5 w-5 text-primary-foreground" />
+                </span>
               ) : (
-                <>
-                  <Icon className={cn("h-6 w-6 transition-colors", active && "stroke-[2.5]")} />
-                  <span className={cn("text-xs mt-0.5", active ? "font-semibold" : "font-medium")}>
-                    {label}
-                  </span>
-                </>
+                <Icon className={cn("h-6 w-6 transition-colors", active && "stroke-[2.5]")} />
               )}
             </Link>
           );
