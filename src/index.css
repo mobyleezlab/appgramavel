@@ -13,37 +13,41 @@
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
 
-    --primary: 233 100% 69%;
+    /* Primária: ~5:1 com texto branco (AA) */
+    --primary: 234 80% 62%;
     --primary-foreground: 0 0% 100%;
 
+    /* Superfície neutra (chips, fundos de apoio) */
     --secondary: 210 40% 96%;
     --secondary-foreground: 222 47% 11%;
 
     --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
+    --muted-foreground: 215 16% 40%;
 
-    --accent: 233 100% 69%;
-    --accent-foreground: 0 0% 100%;
+    /* Accent = tinta clara da primária (hover, seleção). NÃO usar como destaque sólido */
+    --accent: 234 100% 96%;
+    --accent-foreground: 234 70% 36%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
 
     --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 233 100% 69%;
+    /* Borda de campos mais escura que a borda de cards */
+    --input: 214 20% 80%;
+    --ring: 234 80% 62%;
 
     --radius: 1rem;
 
     /* Semantic status tokens */
-    --success: 142 76% 36%;
+    --success: 142 72% 29%;
     --success-foreground: 0 0% 100%;
     --warning: 38 92% 50%;
-    --warning-foreground: 0 0% 100%;
-    --info: 217 91% 60%;
+    --warning-foreground: 222 47% 11%; /* texto escuro sobre âmbar */
+    --info: 221 83% 53%;
     --info-foreground: 0 0% 100%;
     --rating: 45 93% 47%;
 
-    /* Badge category tokens (decorative, per-category — not status colors) */
+    /* Badge category tokens (decorativos, por categoria — não são cores de status) */
     --badge-explore: 221 83% 53%;   /* compass */
     --badge-food: 32 95% 44%;       /* utensils-crossed */
     --badge-drink: 347 77% 50%;     /* wine */
@@ -51,8 +55,10 @@
     --badge-leisure: 142 76% 36%;   /* ferris-wheel */
     --badge-event: 41 96% 40%;      /* ticket */
 
-    --gradient-primary: linear-gradient(135deg, hsl(233 100% 69%), hsl(236 100% 79%));
+    /* Usar o gradiente só em áreas grandes/decorativas, nunca com texto pequeno por cima */
+    --gradient-primary: linear-gradient(135deg, hsl(234 80% 62%), hsl(240 85% 72%));
     --gradient-secondary: linear-gradient(135deg, hsl(210 40% 96%), hsl(210 40% 90%));
+
     --shadow-card: 0 1px 3px 0 hsl(var(--foreground) / 0.06), 0 1px 2px -1px hsl(var(--foreground) / 0.06);
     --shadow-card-hover: 0 4px 12px -2px hsl(var(--foreground) / 0.1), 0 2px 6px -2px hsl(var(--foreground) / 0.06);
   }
@@ -67,7 +73,7 @@
     --popover: 222 47% 9%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 233 100% 69%;
+    --primary: 234 80% 62%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 217 33% 17%;
@@ -76,23 +82,23 @@
     --muted: 217 33% 17%;
     --muted-foreground: 215 20% 65%;
 
-    --accent: 233 100% 69%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 234 40% 20%;
+    --accent-foreground: 234 100% 90%;
 
     --destructive: 0 63% 31%;
     --destructive-foreground: 210 40% 98%;
 
     --border: 217 33% 17%;
-    --input: 217 33% 17%;
-    --ring: 233 100% 69%;
+    --input: 217 33% 24%;
+    --ring: 234 80% 62%;
 
     /* Semantic status tokens (dark) */
     --success: 142 71% 45%;
-    --success-foreground: 0 0% 100%;
+    --success-foreground: 142 80% 8%;
     --warning: 38 92% 50%;
-    --warning-foreground: 0 0% 100%;
+    --warning-foreground: 222 47% 11%;
     --info: 217 91% 60%;
-    --info-foreground: 0 0% 100%;
+    --info-foreground: 222 47% 11%;
     --rating: 45 93% 47%;
 
     /* Badge category tokens (dark) */
@@ -102,6 +108,10 @@
     --badge-photo: 192 86% 45%;
     --badge-leisure: 142 71% 45%;
     --badge-event: 41 91% 49%;
+
+    /* No escuro a sombra é preta, não derivada do foreground */
+    --shadow-card: 0 1px 3px 0 hsl(0 0% 0% / 0.4), 0 1px 2px -1px hsl(0 0% 0% / 0.4);
+    --shadow-card-hover: 0 4px 12px -2px hsl(0 0% 0% / 0.5), 0 2px 6px -2px hsl(0 0% 0% / 0.4);
   }
 }
 
@@ -111,7 +121,22 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-heading;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
@@ -131,12 +156,9 @@
     background-clip: text;
   }
 
-  .shadow-card {
-    box-shadow: var(--shadow-card);
-  }
-
-  .shadow-card-hover {
-    box-shadow: var(--shadow-card-hover);
+  /* Respeita a área segura (barra inferior do iOS/Android) */
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 
   .scrollbar-hide {
@@ -148,6 +170,7 @@
   }
 }
 
+/* Remover se nenhum componente usar animate-[loading]; o keyframe "progress" do config faz o mesmo */
 @keyframes loading {
   0% { transform: translateX(-100%); }
   100% { transform: translateX(400%); }
