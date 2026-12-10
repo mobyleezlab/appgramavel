@@ -74,7 +74,15 @@ export default function Login() {
               <Input type="email" value={email} onChange={e => setEmail(e.target.value)} required placeholder="seu@email.com" />
             </div>
             <div className="space-y-2">
-              <Label>Senha</Label>
+              <div className="flex items-center justify-between">
+                <Label>Senha</Label>
+                <Link
+                  to="/auth/reset-password"
+                  className="text-xs font-medium text-primary hover:underline py-1 -my-1"
+                >
+                  Esqueci minha senha
+                </Link>
+              </div>
               <Input type="password" value={password} onChange={e => setPassword(e.target.value)} required placeholder="••••••••" />
             </div>
             <Button className="w-full rounded-full" disabled={loading}>
@@ -104,17 +112,12 @@ export default function Login() {
             Continuar como visitante
           </Button>
 
-          <div className="text-center space-y-2">
-            <Link to="/auth/reset-password" className="text-xs text-primary hover:underline">
-              Esqueci minha senha
+          <p className="pt-1 text-center text-xs text-muted-foreground">
+            Não tem conta?{" "}
+            <Link to={`/auth/register?redirect=${encodeURIComponent(redirect)}`} className="text-primary font-semibold hover:underline">
+              Criar conta
             </Link>
-            <p className="text-xs text-muted-foreground">
-              Não tem conta?{" "}
-              <Link to={`/auth/register?redirect=${encodeURIComponent(redirect)}`} className="text-primary font-semibold hover:underline">
-                Criar conta
-              </Link>
-            </p>
-          </div>
+          </p>
 
         </CardContent>
       </Card>
