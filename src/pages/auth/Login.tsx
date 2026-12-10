@@ -95,6 +95,15 @@ export default function Login() {
             Entrar com Google
           </Button>
 
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full rounded-full gap-2"
+            onClick={() => navigate("/")}
+          >
+            Continuar como visitante
+          </Button>
+
           <div className="text-center space-y-2">
             <Link to="/auth/reset-password" className="text-xs text-primary hover:underline">
               Esqueci minha senha
@@ -107,14 +116,6 @@ export default function Login() {
             </p>
           </div>
 
-          <Button
-            type="button"
-            variant="ghost"
-            className="w-full rounded-full text-muted-foreground"
-            onClick={() => navigate("/")}
-          >
-            Continuar como visitante
-          </Button>
         </CardContent>
       </Card>
     </div>
