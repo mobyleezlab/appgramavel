@@ -4,6 +4,7 @@ import { ArrowUpRight, ChevronDown, ChevronUp, MapPin, Star, Loader2, Search, Co
 import { GlobalHeader } from "@/components/layout/GlobalHeader";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -37,25 +38,26 @@ function PlaceRecommendation({ place }: { place: RecommendedPlace }) {
     <article className="overflow-hidden rounded-card border border-border bg-card shadow-card">
       <Link to={`/estabelecimento/${encodeURIComponent(place.slug)}`} aria-label={`Conhecer ${place.name}`} className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
         {place.image_url && !imageFailed ? (
-          <img src={place.image_url} alt={place.name} width={640} height={360} loading="lazy" onError={() => setImageFailed(true)} className="aspect-video w-full object-cover" />
+          <img src={place.image_url} alt={place.name} width={640} height={480} loading="lazy" onError={() => setImageFailed(true)} className="aspect-[4/3] w-full object-cover" />
         ) : (
-          <div className="aspect-video flex items-center justify-center bg-secondary"><MapPin aria-hidden="true" className="h-10 w-10 text-primary" /></div>
+          <div className="aspect-[4/3] flex items-center justify-center bg-secondary"><MapPin aria-hidden="true" className="h-10 w-10 text-primary" /></div>
         )}
       </Link>
       <div className="space-y-4 p-4">
-        <div className="space-y-2">
-          <div className="flex items-center justify-between gap-3">
-            <p className="text-caption text-muted-foreground break-words">{place.category}</p>
+        <div className="space-y-3">
+          <h3 className="text-title-sm break-words"><Link to={`/estabelecimento/${encodeURIComponent(place.slug)}`} className="rounded-sm transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{place.name}</Link></h3>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <Badge variant="secondary" className="max-w-full rounded-control text-caption font-medium whitespace-normal break-words">{place.category}</Badge>
             {(place.total_reviews ?? 0) > 0 && place.rating != null ? (
               <p className="flex shrink-0 items-center gap-1 text-caption"><Star aria-hidden="true" className="h-4 w-4 fill-rating text-rating" /><span className="font-semibold">{place.rating.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</span><span className="text-muted-foreground">({place.total_reviews})</span></p>
             ) : <span className="shrink-0 text-caption text-muted-foreground">Sem avaliações</span>}
           </div>
-          <h3 className="text-title break-words">{place.name}</h3>
           {place.address && <p className="flex items-start gap-1 text-caption text-muted-foreground"><MapPin aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" /><span className="break-words">{place.address}</span></p>}
         </div>
-        <div className="border-l-2 border-primary/30 pl-3">
-          <p ref={reasonRef} className={cn("text-body break-words", !expanded && "line-clamp-3")}>{place.reason}</p>
-          {(canExpand || expanded) && <Button type="button" variant="ghost" aria-expanded={expanded} className="-ml-3 min-h-12 text-caption text-primary" onClick={() => setExpanded(!expanded)}>{expanded ? "Ler menos" : "Ler mais"}{expanded ? <ChevronUp aria-hidden="true" /> : <ChevronDown aria-hidden="true" />}</Button>}
+        <div className="space-y-2 border-t border-border pt-4">
+          <p className="text-caption font-semibold text-foreground">Combina com seu passeio</p>
+          <p ref={reasonRef} className={cn("text-body text-muted-foreground break-words", !expanded && "line-clamp-3")}>{place.reason}</p>
+          {(canExpand || expanded) && <Button type="button" variant="ghost" aria-expanded={expanded} className="-ml-4 min-h-12 text-caption text-primary" onClick={() => setExpanded(!expanded)}>{expanded ? "Ler menos" : "Ler mais"}{expanded ? <ChevronUp aria-hidden="true" /> : <ChevronDown aria-hidden="true" />}</Button>}
         </div>
         <Button asChild variant="outline" className="min-h-12 w-full justify-between text-body"><Link to={`/estabelecimento/${encodeURIComponent(place.slug)}`}>Conhecer o lugar<ArrowUpRight aria-hidden="true" /></Link></Button>
       </div>
@@ -111,7 +113,7 @@ export default function Recommendations() {
         </form>
         {error && <div role="alert" className="space-y-3 border-l-4 border-destructive pl-4"><p className="text-sm text-destructive">{error}</p><Button asChild variant="outline" className="min-h-12"><Link to="/map"><MapPin />Explorar no mapa</Link></Button></div>}
         <section aria-live="polite" aria-busy={loading} className="space-y-4">
-          {loading && <><p className="text-body text-muted-foreground" role="status">Buscando lugares para o seu passeio…</p>{[1, 2, 3].map((i) => <div key={i} className="overflow-hidden rounded-card border border-border"><Skeleton className="aspect-video w-full rounded-none" /><div className="space-y-3 p-4"><Skeleton className="h-5 w-2/3 rounded-tile" /><Skeleton className="h-12 w-full rounded-tile" /><Skeleton className="h-12 w-full rounded-control" /></div></div>)}</>}
+          {loading && <><p className="text-body text-muted-foreground" role="status">Buscando lugares para o seu passeio…</p>{[1, 2, 3].map((i) => <div key={i} className="overflow-hidden rounded-card border border-border"><Skeleton className="aspect-[4/3] w-full rounded-none" /><div className="space-y-3 p-4"><Skeleton className="h-5 w-2/3 rounded-tile" /><div className="flex justify-between gap-3"><Skeleton className="h-6 w-24 rounded-control" /><Skeleton className="h-5 w-16 rounded-tile" /></div><Skeleton className="h-4 w-3/4 rounded-tile" /><div className="space-y-2 border-t border-border pt-4"><Skeleton className="h-4 w-1/2 rounded-tile" /><Skeleton className="h-16 w-full rounded-tile" /></div><Skeleton className="h-12 w-full rounded-control" /></div></div>)}</>}
           {results && results.length > 0 && <>
             <div className="flex items-baseline justify-between gap-3 border-t border-border pt-6"><h2 className="text-title">Para o seu dia</h2><span className="text-caption text-muted-foreground">{results.length} {results.length === 1 ? "lugar" : "lugares"}</span></div>
             {results.map((place) => <PlaceRecommendation key={place.id} place={place} />)}
