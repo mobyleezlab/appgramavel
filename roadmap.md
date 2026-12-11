@@ -1,5 +1,6 @@
 # Notification tasks
 ## Visitor recommendations
+- [x] Redesign recommendations for local discovery with compact input, light suggestions, clear action, and photo-led results; verified at 360/394/1280px, real visitor request (HTTP 200), loaded photo, detail navigation, expandable reasons, and 3 recommendation tests.
 - [x] Add a public preferences page linked from Explore and recommend only public, registered places using AI Gateway.
 - [x] Validate preferences and model results; preserve input on errors and support cancellation.
 - [x] Run recommendation tests (22 passed) and verify a real visitor request through the UI (HTTP 200, three recommendations and detail navigation).
