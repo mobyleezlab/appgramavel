@@ -1,4 +1,5 @@
 # Architecture rules
+- Generate AI itineraries through the public recommendations endpoint and keep ordered stops in page state, not removed user-route tables; this preserves visitor access without restoring the retired route system.
 - Run visitor recommendations in a public Supabase edge function using AI Gateway; read the catalog as anon and validate returned IDs against that catalog so recommendations cannot expose private or invented places. Do not persist or log preference text.
 - Initialize Sentry only in production and sanitize outgoing events through a technical-field allowlist; wrap the root with its boundary so provider and route errors are captured.
 - Strip URL query strings and fragments from Vercel analytics and performance events to prevent auth callbacks and searches leaking data.

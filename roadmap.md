@@ -1,5 +1,6 @@
 # Notification tasks
 ## Visitor recommendations
+- [ ] Add visitor AI itineraries with ordered, catalog-validated stops, no removed user-route tables, and verify a real request through the UI.
 - [x] Redesign recommendations for local discovery with compact input, light suggestions, clear action, and photo-led results; verified at 360/394/1280px, real visitor request (HTTP 200), loaded photo, detail navigation, expandable reasons, and 3 recommendation tests.
 - [x] Add a public preferences page linked from Explore and recommend only public, registered places using AI Gateway.
 - [x] Validate preferences and model results; preserve input on errors and support cancellation.

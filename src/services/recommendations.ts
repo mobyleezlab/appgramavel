@@ -12,8 +12,8 @@ export interface RecommendedPlace {
   reason: string;
 }
 
-export async function recommendPlaces(preferences: string, signal: AbortSignal): Promise<RecommendedPlace[]> {
-  const { data, error } = await supabase.functions.invoke("recommend-places", { body: { preferences }, signal });
+export async function recommendPlaces(preferences: string, signal: AbortSignal, mode: "places" | "itinerary" = "places"): Promise<RecommendedPlace[]> {
+  const { data, error } = await supabase.functions.invoke("recommend-places", { body: { preferences, mode }, signal });
   if (error) {
     let message = "Não foi possível gerar sugestões agora. Tente novamente.";
     if (error.context instanceof Response) {

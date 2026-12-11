@@ -6,6 +6,11 @@ export function validatePreferences(value: unknown): string | null {
 
 export interface Recommendation { id: string; reason: string }
 
+export function validateDiscoveryMode(value: unknown): "places" | "itinerary" | null {
+  if (value === undefined || value === "places") return "places";
+  return value === "itinerary" ? "itinerary" : null;
+}
+
 export function validateRecommendations(value: unknown, allowedIds: Set<string>): Recommendation[] {
   if (!Array.isArray(value)) return [];
   const seen = new Set<string>();

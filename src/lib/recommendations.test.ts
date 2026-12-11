@@ -1,7 +1,23 @@
 import { describe, it, expect } from "vitest";
-import { validatePreferences, validateRecommendations, isRegionalPlace } from "../../supabase/functions/recommend-places/validation";
+import { validatePreferences, validateRecommendations, validateDiscoveryMode, isRegionalPlace } from "../../supabase/functions/recommend-places/validation";
 
 describe("Visitor recommendations", () => {
+  it("accepts itinerary mode and preserves the existing places default", () => {
+    expect(validateDiscoveryMode("itinerary")).toBe("itinerary");
+    expect(validateDiscoveryMode(undefined)).toBe("places");
+    expect(validateDiscoveryMode("private-routes")).toBeNull();
+  });
+  it("keeps itinerary stops in model order and excludes invented or repeated places", () => {
+    expect(validateRecommendations([
+      { id: "stop-2", reason: "Comece pelo café" },
+      { id: "invented", reason: "Local inexistente" },
+      { id: "stop-1", reason: "Depois visite o parque" },
+      { id: "stop-2", reason: "Repetido" },
+    ], new Set(["stop-1", "stop-2"]))).toEqual([
+      { id: "stop-2", reason: "Comece pelo café" },
+      { id: "stop-1", reason: "Depois visite o parque" },
+    ]);
+  });
   it("accepts descriptions but rejects empty or oversized requests", () => {
     expect(validatePreferences("  Café tranquilo  ")).toBe("Café tranquilo");
     expect(validatePreferences(" ")).toBeNull();
